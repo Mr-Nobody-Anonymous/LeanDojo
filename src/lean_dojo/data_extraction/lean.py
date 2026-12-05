@@ -31,7 +31,6 @@ from ..utils import (
 from .cache import cache as repo_cache
 from ..constants import TMP_DIR, LEAN4_URL
 
-
 GITHUB_ACCESS_TOKEN = os.getenv("GITHUB_ACCESS_TOKEN", None)
 """GiHub personal access token is optional. 
 If provided, it can increase the rate limit for GitHub API calls.

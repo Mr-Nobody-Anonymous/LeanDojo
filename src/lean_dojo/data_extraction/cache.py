@@ -20,7 +20,6 @@ from ..constants import (
     REMOTE_CACHE_URL,
 )
 
-
 _CACHE_CORRPUTION_MSG = "The cache may have been corrputed!"
 
 
@@ -65,11 +64,9 @@ class Cache:
                 )
                 archive_path = Path(f"{dirpath}.tar.gz")
                 archive_path.parent.mkdir(parents=True, exist_ok=True)
-                with (
-                    urllib.request.urlopen(url) as resp,
-                    archive_path.open("wb") as dst,
-                ):
-                    shutil.copyfileobj(resp, dst)
+                with urllib.request.urlopen(url) as resp:
+                    with archive_path.open("wb") as dst:
+                        shutil.copyfileobj(resp, dst)
 
                 with report_critical_failure(_CACHE_CORRPUTION_MSG):
                     with tarfile.open(archive_path) as tar:
